@@ -1,6 +1,8 @@
 
-cflags += $(shell pkg-config --cflags ncurses)  -DDEBUG -g
+cflags += $(shell pkg-config --cflags ncurses) -DDEBUG -g
 libs += $(shell pkg-config --libs ncurses)
+
+out ?= /usr/local
 
 .PHONY: all clean run
 all: out/main
@@ -31,6 +33,10 @@ out/obj/state.o: src/state.c src/state.h
 out/obj/%.o: src/%.c
 	mkdir -p out/obj/
 	$(CC) $(cflags) -c -o $@ $<
+
+install: out/main
+	mkdir -p $(out)
+	cp $< $(out)/draw
 
 clean:
 	-rm -rf obj/
