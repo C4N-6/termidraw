@@ -7,7 +7,7 @@ void draw_state(State *s) {
 #endif
   int y = getmaxy(stdscr) - 1;
   WINDOW *win = derwin(stdscr, 1, 0, y, 0);
-  wprintw(win, tool_to_string_literal(s->tool));
+  wprintw(win, "%s", tool_to_string_literal(s->tool));
 #ifdef DEBUG
   wprintw(win, "\tframes:%5d", count++);
 #endif
